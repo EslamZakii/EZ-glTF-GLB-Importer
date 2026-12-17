@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*_textures/
+*.gltf_tmp
+dist/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

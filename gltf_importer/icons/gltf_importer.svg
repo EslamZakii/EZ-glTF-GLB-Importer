@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#23262b"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#3a4049" stroke-width="2"/>
+  <!-- isometric cube -->
+  <path d="M32 14 L48 23 L48 41 L32 50 L16 41 L16 23 Z" fill="#1b3b36" stroke="#3fd0b6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M16 23 L32 32 L48 23 M32 32 L32 50" fill="none" stroke="#3fd0b6" stroke-width="3" stroke-linejoin="round"/>
+  <!-- import arrow -->
+  <path d="M32 4 L32 20" stroke="#f2f4f7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M25 14 L32 21 L39 14" fill="none" stroke="#f2f4f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
