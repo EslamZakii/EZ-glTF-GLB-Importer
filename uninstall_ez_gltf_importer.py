@@ -1,7 +1,7 @@
-"""glTF / GLB Importer for Maya - uninstaller.
+"""EZ glTF / GLB Importer for Maya - uninstaller.
 
 Drag this file onto the Maya viewport. It removes the userSetup.py block,
-the shelf button, the viewport drop override and <Documents>/maya/gltf_importer_tool.
+the shelf button, the viewport drop override and <Documents>/maya/ez_gltf_importer_tool.
 Your imported scenes and extracted textures are not touched.
 """
 import io
@@ -9,12 +9,12 @@ import os
 import shutil
 import sys
 
-PACKAGE = "gltf_importer"
-INSTALL_DIRNAME = "gltf_importer_tool"
-BLOCK_BEGIN = "# >>> gltf_importer (added by install_gltf_importer.py) >>>"
-BLOCK_END = "# <<< gltf_importer <<<"
-SHELF_TAG = "gltf_importer"
-OPTION_VAR_PREFIX = "gltfImporter_"
+PACKAGE = "ez_gltf_importer"
+INSTALL_DIRNAME = "ez_gltf_importer_tool"
+BLOCK_BEGIN = "# >>> ez_gltf_importer (added by install_ez_gltf_importer.py) >>>"
+BLOCK_END = "# <<< ez_gltf_importer <<<"
+SHELF_TAG = "ez_gltf_importer"
+OPTION_VAR_PREFIX = "ezGltfImporter_"
 
 
 def strip_block(text):
@@ -22,8 +22,11 @@ def strip_block(text):
     end = text.find(BLOCK_END, start) if start >= 0 else -1
     if start < 0 or end < 0:
         return text
-    remaining = (text[:start].rstrip("\n") + "\n" + text[end + len(BLOCK_END):].lstrip("\n")).strip("\n")
-    return remaining + "\n" if remaining else ""
+    newline = "\r\n" if "\r\n" in text else "\n"  # keep the file's own line endings
+    before = text[:start].rstrip("\r\n")
+    after = text[end + len(BLOCK_END):].lstrip("\r\n")
+    remaining = (before + newline + after).strip("\r\n")
+    return remaining + newline if remaining else ""
 
 
 def _clean_user_setup(user_setup):
@@ -63,7 +66,7 @@ def uninstall(confirm=True):
     from maya import cmds, mel
 
     if confirm and not cmds.about(batch=True):
-        answer = cmds.confirmDialog(title="glTF Importer", message="Remove the glTF / GLB Importer?",
+        answer = cmds.confirmDialog(title="EZ glTF Importer", message="Remove the EZ glTF / GLB Importer?",
                                     button=["Remove", "Cancel"], defaultButton="Remove",
                                     cancelButton="Cancel", dismissString="Cancel")
         if answer != "Remove":
@@ -86,7 +89,7 @@ def uninstall(confirm=True):
     sys.path[:] = [p for p in sys.path if os.path.basename(os.path.normpath(p)) != INSTALL_DIRNAME]
 
     if not cmds.about(batch=True):
-        cmds.confirmDialog(title="glTF Importer", message="glTF Importer removed.", button=["OK"])
+        cmds.confirmDialog(title="EZ glTF Importer", message="EZ glTF Importer removed.", button=["OK"])
     return True
 
 

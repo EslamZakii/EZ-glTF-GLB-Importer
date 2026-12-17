@@ -5,20 +5,20 @@ import time
 import maya.api.OpenMaya as om
 from maya import cmds
 
-from gltf_importer import maya_anim, maya_mesh, maya_skin
-from gltf_importer.geometry import build_mesh_data
-from gltf_importer.gltf_reader import GltfDocument
-from gltf_importer.maya_materials import MaterialBuilder, safe_name
-from gltf_importer.options import ImportOptions
+from ez_gltf_importer import maya_anim, maya_mesh, maya_skin
+from ez_gltf_importer.geometry import build_mesh_data
+from ez_gltf_importer.gltf_reader import GltfDocument
+from ez_gltf_importer.maya_materials import MaterialBuilder, safe_name
+from ez_gltf_importer.options import ImportOptions
 
 SUPPORTED_SUFFIXES = (".glb", ".gltf")
 
 
 def default_log(message):
     if message.startswith("Warning:"):
-        om.MGlobal.displayWarning("glTF Importer: " + message[len("Warning:"):].strip())
+        om.MGlobal.displayWarning("EZ glTF Importer: " + message[len("Warning:"):].strip())
     else:
-        om.MGlobal.displayInfo("glTF Importer: " + message)
+        om.MGlobal.displayInfo("EZ glTF Importer: " + message)
 
 
 def _path(obj):
@@ -168,7 +168,7 @@ def _remove_new_nodes(nodes_before):
         try:
             cmds.delete(node)
         except RuntimeError as exc:
-            om.MGlobal.displayWarning("glTF Importer: could not clean up %s: %s" % (node, exc))
+            om.MGlobal.displayWarning("EZ glTF Importer: could not clean up %s: %s" % (node, exc))
 
 
 def import_gltf(path, options=None, log=None):

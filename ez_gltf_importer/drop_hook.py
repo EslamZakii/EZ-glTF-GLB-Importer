@@ -11,9 +11,9 @@ import traceback
 
 from maya import cmds, mel
 
-ORIGINAL_PROC = "gltfImporter_originalFileDropAction"
-DROP_PATH_VAR = "gltfImporter_dropPath"
-ENABLED_VAR = "gltfImporter_dropEnabled"
+ORIGINAL_PROC = "ezGltfImporter_originalFileDropAction"
+DROP_PATH_VAR = "ezGltfImporter_dropPath"
+ENABLED_VAR = "ezGltfImporter_dropEnabled"
 DROP_PROC_FILE = "performFileDropAction.mel"
 
 OVERRIDE_MEL = r"""
@@ -22,7 +22,7 @@ global proc int performFileDropAction(string $theFile)
     string $ext = tolower(match("[^.]*$", $theFile));
     if ($ext == "glb" || $ext == "gltf") {
         optionVar -stringValue "%(var)s" $theFile;
-        python("import gltf_importer.drop_hook as _gltf_drop; _gltf_drop.handle_drop()");
+        python("import ez_gltf_importer.drop_hook as _gltf_drop; _gltf_drop.handle_drop()");
         return 1;
     }
     return %(original)s($theFile);
@@ -122,11 +122,11 @@ def handle_drop():
     """Called from the MEL override with the dropped path stored in an optionVar."""
     path = cmds.optionVar(q=DROP_PATH_VAR)
     try:
-        from gltf_importer import import_file, ui
+        from ez_gltf_importer import import_file, ui
 
         root = import_file(path, log=ui.active_log())
         _notify("Imported <hl>%s</hl>" % root.split("|")[-1])
     except Exception as exc:  # report every failure to the user, never crash the drop
         traceback.print_exc()
-        cmds.warning("glTF Importer: could not import %s: %s" % (os.path.basename(path), exc))
+        cmds.warning("EZ glTF Importer: could not import %s: %s" % (os.path.basename(path), exc))
         _notify("import failed: %s" % exc, error=True)

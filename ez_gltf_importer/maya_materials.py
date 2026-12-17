@@ -5,8 +5,8 @@ import tempfile
 
 from maya import cmds
 
-from gltf_importer.gltf_reader import GltfError
-from gltf_importer.image_convert import CONVERTIBLE, convert_to_png
+from ez_gltf_importer.gltf_reader import GltfError
+from ez_gltf_importer.image_convert import CONVERTIBLE, convert_to_png
 
 DEFAULT_SG = "initialShadingGroup"
 PLACE2D_ATTRS = (
@@ -58,7 +58,7 @@ class MaterialBuilder(object):
 
     # ------------------------------------------------------------- textures
     def _writable_texture_dir(self):
-        for folder in (self.texture_dir, os.path.join(tempfile.gettempdir(), "gltf_importer_textures")):
+        for folder in (self.texture_dir, os.path.join(tempfile.gettempdir(), "ez_gltf_importer_textures")):
             try:
                 if not os.path.isdir(folder):
                     os.makedirs(folder)

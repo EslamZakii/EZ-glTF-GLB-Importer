@@ -22,9 +22,9 @@ maya.standalone.initialize(name="python")
 from maya import cmds, mel  # noqa: E402
 
 import make_samples  # noqa: E402
-from gltf_importer import drop_hook  # noqa: E402
-from gltf_importer.importer import import_gltf  # noqa: E402
-from gltf_importer.options import ImportOptions  # noqa: E402
+from ez_gltf_importer import drop_hook  # noqa: E402
+from ez_gltf_importer.importer import import_gltf  # noqa: E402
+from ez_gltf_importer.options import ImportOptions  # noqa: E402
 
 LOG = []
 
@@ -133,7 +133,7 @@ class MayaImportTests(unittest.TestCase):
         self.assertNotEqual(os.path.getsize(files[0]), os.path.getsize(files[1]))
 
     def test_webp_only_textures_are_converted_to_png(self):
-        from gltf_importer.image_convert import QtGui
+        from ez_gltf_importer.image_convert import QtGui
         from PySide6 import QtCore
 
         def webp_bytes(size):

@@ -11,19 +11,19 @@ except ImportError:  # Maya 2022-2024
 
 import maya.OpenMayaUI as omui
 
-import gltf_importer
-from gltf_importer import drop_hook
-from gltf_importer.importer import SUPPORTED_SUFFIXES, default_log, import_gltf
-from gltf_importer.options import ImportOptions
+import ez_gltf_importer
+from ez_gltf_importer import drop_hook
+from ez_gltf_importer.importer import SUPPORTED_SUFFIXES, default_log, import_gltf
+from ez_gltf_importer.options import ImportOptions
 
-WINDOW_NAME = "gltfImporterWindow"
+WINDOW_NAME = "ezGltfImporterWindow"
 SCALE_PRESETS = (("Real-world size  (1 m = 100 cm)", 100.0), ("Raw units  (x1)", 1.0), ("Custom", None))
 ANIMATION_CHOICES = (("First clip", "first"), ("All clips, back to back", "all"), ("Don't import", "none"))
 ACCENT = "#3fd0b6"
 
 STYLE = """
-#gltfImporterWindow { background: #23262b; }
-#gltfImporterWindow QLabel, #gltfImporterWindow QCheckBox { color: #c9ced6; }
+#ezGltfImporterWindow { background: #23262b; }
+#ezGltfImporterWindow QLabel, #ezGltfImporterWindow QCheckBox { color: #c9ced6; }
 #title { color: #f2f4f7; font-size: 17px; font-weight: 600; }
 #subtitle { color: #7f8896; font-size: 11px; }
 #dropZone { border: 2px dashed #4a515c; border-radius: 12px; background: #1c1f23; }
@@ -114,7 +114,7 @@ class ImporterWindow(QtWidgets.QWidget):
     def __init__(self, parent=None):
         super(ImporterWindow, self).__init__(parent)
         self.setObjectName(WINDOW_NAME)
-        self.setWindowTitle("glTF / GLB Importer")
+        self.setWindowTitle("EZ glTF / GLB Importer")
         self.setWindowFlags(QtCore.Qt.Window)
         self.setAttribute(QtCore.Qt.WA_StyledBackground, True)
         self.setStyleSheet(STYLE)
@@ -131,7 +131,7 @@ class ImporterWindow(QtWidgets.QWidget):
         root.setContentsMargins(18, 16, 18, 14)
         root.setSpacing(12)
 
-        title = QtWidgets.QLabel("glTF / GLB Importer")
+        title = QtWidgets.QLabel("EZ glTF / GLB Importer")
         title.setObjectName("title")
         subtitle = QtWidgets.QLabel("Meshes · PBR materials · textures · skins · animation")
         subtitle.setObjectName("subtitle")
@@ -160,7 +160,7 @@ class ImporterWindow(QtWidgets.QWidget):
         footer.addStretch(1)
         footer.addWidget(browse)
         root.addLayout(footer)
-        version = QtWidgets.QLabel("v%s" % gltf_importer.__version__)
+        version = QtWidgets.QLabel("v%s" % ez_gltf_importer.__version__)
         version.setObjectName("subtitle")
         root.addWidget(version, 0, QtCore.Qt.AlignRight)
 

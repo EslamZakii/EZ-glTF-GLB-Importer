@@ -2,7 +2,7 @@
 import maya.api.OpenMaya as om
 import maya.api.OpenMayaAnim as oma
 
-from gltf_importer.quaternion import densify_rotation_keys
+from ez_gltf_importer.quaternion import densify_rotation_keys
 
 PATH_ATTRS = {
     "translation": ("translateX", "translateY", "translateZ"),

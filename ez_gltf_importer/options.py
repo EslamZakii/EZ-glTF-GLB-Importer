@@ -1,7 +1,7 @@
 """Import options, persisted in Maya optionVars so drag & drop reuses the last settings."""
 from dataclasses import asdict, dataclass, fields, replace
 
-PREFIX = "gltfImporter_"
+PREFIX = "ezGltfImporter_"
 ANIMATION_MODES = ("none", "first", "all")
 
 

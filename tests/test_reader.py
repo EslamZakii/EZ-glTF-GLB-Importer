@@ -14,8 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tests"))
 
-from gltf_importer.geometry import build_mesh_data  # noqa: E402
-from gltf_importer.gltf_reader import GltfDocument, GltfError, triangulate  # noqa: E402
+from ez_gltf_importer.geometry import build_mesh_data  # noqa: E402
+from ez_gltf_importer.gltf_reader import GltfDocument, GltfError, triangulate  # noqa: E402
 import make_samples  # noqa: E402
 
 
@@ -173,12 +173,12 @@ class SparseRangeTests(unittest.TestCase):
 
 class QuaternionTests(unittest.TestCase):
     def test_slerp_midpoint_of_90_degree_turn_is_45(self):
-        from gltf_importer.quaternion import angle_degrees, slerp
+        from ez_gltf_importer.quaternion import angle_degrees, slerp
         a, b = (0, 0, 0, 1), (0, 0, math.sin(math.pi / 4), math.cos(math.pi / 4))
         self.assertAlmostEqual(angle_degrees(a, slerp(a, b, 0.5)), 45.0, places=4)
 
     def test_densify_splits_large_steps_and_keeps_endpoints(self):
-        from gltf_importer.quaternion import densify_rotation_keys
+        from ez_gltf_importer.quaternion import densify_rotation_keys
         b = (0, 0, math.sin(math.pi / 4), math.cos(math.pi / 4))  # 90 degrees
         times, quats = densify_rotation_keys([0.0, 1.0], [(0, 0, 0, 1), b], max_step_degrees=10.0)
         self.assertEqual(len(times), 10)
@@ -186,7 +186,7 @@ class QuaternionTests(unittest.TestCase):
         self.assertAlmostEqual(quats[-1][2], b[2])
 
     def test_densify_leaves_small_steps_alone(self):
-        from gltf_importer.quaternion import densify_rotation_keys
+        from ez_gltf_importer.quaternion import densify_rotation_keys
         small = (0, 0, math.sin(math.radians(2.5)), math.cos(math.radians(2.5)))  # 5 degrees
         times, _ = densify_rotation_keys([0.0, 1.0], [(0, 0, 0, 1), small])
         self.assertEqual(times, [0.0, 1.0])
